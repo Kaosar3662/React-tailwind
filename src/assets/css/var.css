@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
+@import 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,700,0,200&icon_names=search';
+@import 'tailwindcss';
+:root {
+  --Brand-Primary: #ffd24f;
+  --Secendary-Purple: #d4aeff;
+  --Neutral-Black-900: #090f1f;
+  --Neutral-Black-800: #36373a;
+  --Neutral-Black-700: #414141;
+  --Neutral-Black-600: #6c6c6f;
+  --Neutral-White-400: #bfc4c5;
+  --Neutral-White-200: #efe8f7;
+  --Neutral-White: #ffffff;
+
+  --button: 16px;
+  --caption: 12px;
+  --line-height: 120%;
+  --medium: 400;
+  --semibold: 500;
+
+  --font: Onest;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+}
+
+main {
+  min-height: 100vh;
+    display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+h1 {
+
+  font-size: 68px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+
+h2 {
+
+  font-size: 42px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+
+h3 {
+
+  font-size: 34px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+h4 {
+
+  font-size: 30px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+h5 {
+
+  font-size: 24px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+
+h6 {
+
+  font-size: 18px;
+  font-family: var(--font);
+  color: var(--Neutral-Black-900);
+  font-weight: var(--medium);
+}
+
+a {
+  text-decoration: none;
+}
+table{
+  border-collapse: collapse;
+}
+
