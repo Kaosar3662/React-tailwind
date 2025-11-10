@@ -1,6 +1,9 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect } from 'react';
 import Button from '../components/primary-btn';
 import Pagination from '../components/Pagination';
+import { getdata } from '../ApiCalls/AxiosCall';
+import { deletedata } from '../ApiCalls/AxiosCall';
 
 const Datatable = () => {
   const [data, setData] = useState([]);
@@ -9,7 +12,7 @@ const Datatable = () => {
   const [search, setSearch] = useState('');
   const [btnLabel, setBtnLabel] = useState('Add user');
   const [currentPage, setCurrentPage] = useState(1);
-  const [postperpage, setPostperpage] = useState(2);
+  const [postperpage, setPostperpage] = useState(3);
   const [isEdit, setIsEdit] = useState(false);
   const [formObj, setFormObj] = useState({
     title: '',
@@ -17,7 +20,7 @@ const Datatable = () => {
     price: '',
     id: '',
   });
-  
+
   useEffect(() => {
     setFilteredData(data);
   }, [data]);
@@ -25,33 +28,39 @@ const Datatable = () => {
   const lastProductIndex = currentPage * postperpage;
   const firstProductIndex = lastProductIndex - postperpage;
   const dataToShow = filteredData.slice(firstProductIndex, lastProductIndex);
-  
+
   useEffect(() => {
     fetching();
   }, []);
-  
+
   function searchFunction(e) {
     const query = e.target.value.toLowerCase();
     setSearch(query);
-    const searchData = data.filter(item => 
+    const searchData = data.filter(item =>
       item.title.toLowerCase().includes(query)
     );
     setFilteredData(searchData);
     setCurrentPage(1);
   }
-  function fetching() {
-    fetch('http://localhost/php/kaosar/learning/api.php', {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-    })
-      .then(response => response.json())
-      .then(data => {
-        setData(data);
-      })
-      .catch(err => console.error(err));
+  async function fetching() {
+    // fetch('http://localhost/php/kaosar/learning/api.php', {
+    //   method: 'GET',
+    //   headers: {
+    //     Accept: 'application/json',
+    //     'Content-Type': 'application/json',
+    //   },
+    // })
+    //   .then(response => response.json())
+    //   .then(data => {
+    //     setData(data);
+    //   })
+    //   .catch(err => console.error(err));
+    try {
+      const res = await getdata();
+      setData(res.data);
+    } catch (e) {
+      console.error(e.response.status);
+    }
   }
 
   function inputChange(key, val) {
@@ -82,7 +91,6 @@ const Datatable = () => {
   }
 
   function addMember(information) {
-    console.log(JSON.stringify(information));
     fetch('http://localhost/data-table/php/post.php', {
       method: 'POST',
       headers: {
@@ -130,23 +138,29 @@ const Datatable = () => {
     setBtnLabel('Save');
   }
 
-  function deleteInfo(idn) {
+  async function deleteInfo(idn) {
     const information = {
       id: idn,
     };
 
-    fetch('http://localhost/data-table/php/delete.php', {
-      method: 'DELETE',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(information),
-    })
-      .then(() => fetching())
-      .catch(err => console.error(err));
-  }
+    // fetch('http://localhost/data-table/php/delete.php', {
+    //   method: 'DELETE',
+    //   headers: {
+    //     Accept: 'application/json',
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify(information),
+    // })
+    //   .then(() => fetching())
+    //   .catch(err => console.error(err));
 
+    try {
+      await deletedata(information);
+      fetching();
+    } catch (e) {
+      console.error(e.response.status);
+    }
+  }
   return (
     <div className="container max-w-[1200px] min-w-[800px] mx-6 my-16 flex justify-start">
       {modalOpen && (
