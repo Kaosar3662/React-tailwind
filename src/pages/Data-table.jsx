@@ -2,8 +2,7 @@
 import { useState, useEffect } from 'react';
 import Button from '../components/primary-btn';
 import Pagination from '../components/Pagination';
-import { getdata } from '../ApiCalls/AxiosCall';
-import { deletedata } from '../ApiCalls/AxiosCall';
+import { editdata, getdata, adddata, deletedata } from '../ApiCalls/AxiosCall';
 
 const Datatable = () => {
   const [data, setData] = useState([]);
@@ -90,36 +89,56 @@ const Datatable = () => {
     setModalOpen(false);
   }
 
-  function addMember(information) {
-    fetch('http://localhost/data-table/php/post.php', {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(information),
-    })
-      .then(closeModal(true))
-      .then(() => fetching())
-      .catch(err => console.error(err));
+  async function addMember(information) {
+    //   fetch('http://localhost/data-table/php/post.php', {
+    //     method: 'POST',
+    //     headers: {
+    //       Accept: 'application/json',
+    //       'Content-Type': 'application/json',
+    //     },
+    //     body: JSON.stringify(information),
+    //   })
+    //     .then(closeModal(true))
+    //     .then(() => fetching())
+    //     .catch(err => console.error(err));
+    try {
+      await adddata(information);
+      closeModal(true);
+      fetching();
+    } catch (e) {
+      console.error();
+      console.error(e.response);
+      console.error(e.response);
+    }
   }
 
-  function updateMember(information) {
-    fetch('http://localhost/data-table/php/put.php', {
-      method: 'PUT',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(information),
-    })
-      .then(() => {
-        fetching();
-        closeModal(true);
-        setIsEdit(false);
-        setFormObj({ title: '', category: '', price: '', id: '' });
-      })
-      .catch(err => console.error('Update failed:', err));
+  async function updateMember(information) {
+    // fetch('http://localhost/data-table/php/put.php', {
+    //   method: 'PUT',
+    //   headers: {
+    //     Accept: 'application/json',
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify(information),
+    // })
+    //   .then(() => {
+    //     fetching();
+    //     closeModal(true);
+    //     setIsEdit(false);
+    //     setFormObj({ title: '', category: '', price: '', id: '' });
+    //   })
+    //   .catch(err => console.error('Update failed:', err));
+    try {
+      await editdata(information);
+      fetching();
+      closeModal(true);
+      setIsEdit(false);
+      setFormObj({ title: '', category: '', price: '', id: '' });
+    } catch (e) {
+      console.error();
+      console.error(e.response);
+      console.error(e.response);
+    }
   }
 
   function editInfo(id) {
@@ -158,7 +177,7 @@ const Datatable = () => {
       await deletedata(information);
       fetching();
     } catch (e) {
-      console.error(e.response.status);
+      // console.error(e.response.status);
     }
   }
   return (
